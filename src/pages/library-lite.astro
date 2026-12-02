@@ -17,8 +17,8 @@ import returnVideo from '../assets/videos/library-lite-return.mp4?url';
 import videoPoster from '../assets/videos/library-lite-video-poster.png';
 import bulkReturnVideo from '../assets/videos/library-lite-bulk-return.mp4?url';
 import addClassVideo from '../assets/videos/library-lite-add-class.mp4?url';
-import classLoans from '../assets/images/library-lite/feature-class-loans.png';
-import logIn from '../assets/images/library-lite/feature-log-in.png';
+import books from '../assets/images/library-lite/feature-books.png';
+import pinLogin from '../assets/images/library-lite/feature-pin-login.png';
 
 const mediaSizes = '(min-width: 1280px) 55vw, 90vw';
 ---
@@ -113,7 +113,7 @@ const mediaSizes = '(min-width: 1280px) 55vw, 90vw';
           <li>Reading Logs: Maintain a persistent historical log of which books have been read and by whom.</li>
         </ul>
         <FeatureMedia slot="media">
-          <ZoomableImage src={classLoans} ratio="5:4" sizes={mediaSizes} alt="Library Lite Class Loans table listing each book, its borrower, due date and status, with one loan flagged Overdue." />
+          <ZoomableImage src={books} ratio="3:2" sizes={mediaSizes} alt="Library Lite Books page: a search box above the school’s books, each with its author, fiction or non-fiction and an Available or On loan label, beside Sort by, Type, Status and Loan colour filters." />
         </FeatureMedia>
       </FeatureRow>
 
@@ -124,7 +124,7 @@ const mediaSizes = '(min-width: 1280px) 55vw, 90vw';
           <li>Session Management: Automatic session timeout requiring re-authentication after a set period of inactivity to prevent unauthorized access.</li>
         </ul>
         <FeatureMedia slot="media">
-          <ZoomableImage src={logIn} ratio="5:4" sizes={mediaSizes} alt="Library Lite log-in screen with email and password fields plus Google and Microsoft sign-in options." />
+          <ZoomableImage src={pinLogin} ratio="3:2" sizes={mediaSizes} alt="Library Lite shared-device screen, Who’s using this device?: tap your name and enter your PIN, with links to log in with email or get a reminder to set up a PIN." />
         </FeatureMedia>
       </FeatureRow>
     </Fragment>
