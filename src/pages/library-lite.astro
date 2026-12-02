@@ -16,7 +16,7 @@ import loanVideo from '../assets/videos/library-lite-loan.mp4?url';
 import returnVideo from '../assets/videos/library-lite-return.mp4?url';
 import videoPoster from '../assets/videos/library-lite-video-poster.png';
 import bulkReturnVideo from '../assets/videos/library-lite-bulk-return.mp4?url';
-import classDashboard from '../assets/images/library-lite/feature-class-dashboard.png';
+import addClassVideo from '../assets/videos/library-lite-add-class.mp4?url';
 import classLoans from '../assets/images/library-lite/feature-class-loans.png';
 import logIn from '../assets/images/library-lite/feature-log-in.png';
 
@@ -98,7 +98,12 @@ const mediaSizes = '(min-width: 1280px) 55vw, 90vw';
           <li>Privacy-Conscious Identification: Display pupils using first names only, adding last-name initials solely to resolve duplicates (e.g., Steve A. and Steve B.).</li>
         </ul>
         <FeatureMedia slot="media">
-          <ZoomableImage src={classDashboard} ratio="5:4" sizes={mediaSizes} alt="Library Lite class dashboard with View Class and Scan Book shortcuts above a grid of pupils, each showing how many books they have on loan or overdue." />
+          <HeroVideo
+            src={addClassVideo}
+            poster={videoPoster}
+            name="add a class video"
+            alt="Library Lite on a tablet: from Year 1’s class page, adding a new class, Owls, then adding its children one at a time by first name."
+          />
         </FeatureMedia>
       </FeatureRow>
 
