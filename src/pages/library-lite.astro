@@ -11,9 +11,10 @@ import FeatureMedia from '../components/case-study/FeatureMedia.astro';
 import Carousel from '../components/case-study/Carousel.astro';
 import ZoomableImage from '../components/case-study/ZoomableImage.astro';
 
-import heroClassLoans from '../assets/images/library-lite/hero-class-loans.png';
-import heroStudentLoanHistory from '../assets/images/library-lite/hero-student-loan-history.png';
-import heroManageClass from '../assets/images/library-lite/hero-manage-class.png';
+import heroTitlePage from '../assets/images/library-lite/hero-title-page.png';
+import loanVideo from '../assets/videos/library-lite-loan.mp4?url';
+import returnVideo from '../assets/videos/library-lite-return.mp4?url';
+import videoPoster from '../assets/videos/library-lite-video-poster.png';
 import scanAvailable from '../assets/images/card-library-lite.png';
 import scanOnLoan from '../assets/images/library-lite/feature-scan-on-loan.png';
 import scanNotInCatalogue from '../assets/images/library-lite/feature-scan-not-in-catalogue.png';
@@ -41,10 +42,11 @@ const mediaSizes = '(min-width: 1280px) 55vw, 90vw';
       ]}
     />
     <HeroImages
+      aspect="1440 / 1000"
       images={[
-        { src: heroClassLoans, ratio: '3:2', alt: 'Library Lite Class Loans screen listing a class’s book loans, with the borrower, due date and an Overdue or On Loan status for each book.' },
-        { src: heroStudentLoanHistory, ratio: '3:2', alt: 'Library Lite student page for Ava M., showing two current loans (one overdue) above her loan history.' },
-        { src: heroManageClass, ratio: '3:2', alt: 'Library Lite Manage Class screen: a grid of pupil cards, each with Edit and Remove buttons.' },
+        { src: heroTitlePage, ratio: '3:2', alt: 'Library Lite title page: the app icon, an open book, above the name Library Lite on a yellow background.' },
+        { video: loanVideo, poster: videoPoster, name: 'loan video', alt: 'Library Lite on a tablet: scanning a book’s barcode, adding the book, choosing a class and a child and loaning it to them.' },
+        { video: returnVideo, poster: videoPoster, name: 'return video', alt: 'Library Lite on a tablet: scanning a book that’s on loan and returning it.' },
       ]}
     />
   </section>

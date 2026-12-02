@@ -1,0 +1,89 @@
+---
+// A silent, looping screen recording in the Hero Images row (Library Lite's
+// loan and return videos, Dan, Dec 2). WCAG 2.2.2: a Pause / Play button over
+// its bottom-right corner (the carousel's Icon Button), and it doesn't start
+// under prefers-reduced-motion. If the browser won't start it, the button
+// shows Play.
+import type { ImageMetadata } from 'astro';
+import IconButton from '../IconButton.astro';
+import IconPause from '../icons/IconPause.astro';
+import IconPlay from '../icons/IconPlay.astro';
+
+interface Props {
+  src: string;
+  poster: ImageMetadata;
+  /** Describes what the video shows (it's announced as an image). */
+  alt: string;
+  /** What the button pauses: "loan video" → "Pause loan video". */
+  name: string;
+}
+const { src, poster, alt, name } = Astro.props;
+---
+<div class="hero-video" data-hero-video data-name={name} data-paused>
+  <video
+    src={src}
+    poster={poster.src}
+    width={poster.width}
+    height={poster.height}
+    muted
+    loop
+    playsinline
+    disablepictureinpicture
+    preload="metadata"
+    role="img"
+    aria-label={alt}
+  ></video>
+  <IconButton size="sm" class="toggle" aria-label={`Play ${name}`} data-video-toggle>
+    <IconPause class="icon-pause" />
+    <IconPlay class="icon-play" />
+  </IconButton>
+</div>
+
+<style>
+  .hero-video {
+    position: relative;
+  }
+
+  video {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+  }
+
+  .hero-video :global(.toggle) {
+    position: absolute;
+    inset-block-end: var(--space-inset-sm);
+    inset-inline-end: var(--space-inset-sm);
+  }
+
+  .icon-play { display: none; }
+  [data-paused] .icon-pause { display: none; }
+  [data-paused] .icon-play { display: block; }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-hero-video]')) {
+    const video = root.querySelector('video');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-video-toggle]');
+    if (!video || !toggle) continue;
+    const name = root.dataset.name ?? 'video';
+
+    const show = (playing: boolean) => {
+      root.toggleAttribute('data-paused', !playing);
+      toggle.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${name}`);
+    };
+    const play = () => {
+      video.play().catch(() => show(false));
+    };
+
+    video.addEventListener('play', () => show(true));
+    video.addEventListener('pause', () => show(false));
+    toggle.addEventListener('click', () => (video.paused ? play() : video.pause()));
+
+    if (!reduceMotion.matches) play();
+    reduceMotion.addEventListener('change', () => (reduceMotion.matches ? video.pause() : play()));
+  }
+</script>
