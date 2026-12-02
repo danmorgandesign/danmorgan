@@ -8,16 +8,14 @@ import Divider from '../components/case-study/Divider.astro';
 import CaseSection from '../components/case-study/CaseSection.astro';
 import FeatureRow from '../components/case-study/FeatureRow.astro';
 import FeatureMedia from '../components/case-study/FeatureMedia.astro';
-import Carousel from '../components/case-study/Carousel.astro';
 import ZoomableImage from '../components/case-study/ZoomableImage.astro';
+import HeroVideo from '../components/case-study/HeroVideo.astro';
 
 import heroTitlePage from '../assets/images/library-lite/hero-title-page.png';
 import loanVideo from '../assets/videos/library-lite-loan.mp4?url';
 import returnVideo from '../assets/videos/library-lite-return.mp4?url';
 import videoPoster from '../assets/videos/library-lite-video-poster.png';
-import scanAvailable from '../assets/images/card-library-lite.png';
-import scanOnLoan from '../assets/images/library-lite/feature-scan-on-loan.png';
-import scanNotInCatalogue from '../assets/images/library-lite/feature-scan-not-in-catalogue.png';
+import bulkReturnVideo from '../assets/videos/library-lite-bulk-return.mp4?url';
 import classDashboard from '../assets/images/library-lite/feature-class-dashboard.png';
 import classLoans from '../assets/images/library-lite/feature-class-loans.png';
 import logIn from '../assets/images/library-lite/feature-log-in.png';
@@ -82,16 +80,12 @@ const mediaSizes = '(min-width: 1280px) 55vw, 90vw';
           <li>Orange: On loan for less than 2 weeks</li>
           <li>Red: Overdue (on loan for more than 2 weeks, requires return)</li>
         </ul>
-        <FeatureMedia slot="media" carousel>
-          <Carousel
-            label="Book scan results"
-            ratio="5:4"
-            sizes={mediaSizes}
-            slides={[
-              { src: scanAvailable, alt: 'Scan result for Charlotte’s Web marked Available, with a Loan This Book button.' },
-              { src: scanOnLoan, alt: 'Scan result for The Hobbit marked On Loan, with a Return This Book button.' },
-              { src: scanNotInCatalogue, alt: 'Scan result for Nineteen Eighty-Four marked Not in Catalogue, with an Add & Loan Book button.' },
-            ]}
+        <FeatureMedia slot="media">
+          <HeroVideo
+            src={bulkReturnVideo}
+            poster={videoPoster}
+            name="bulk return video"
+            alt="Library Lite on a tablet: the Loans page for Year 2, with three books ticked and returned together after a confirm."
           />
         </FeatureMedia>
       </FeatureRow>

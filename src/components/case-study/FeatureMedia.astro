@@ -1,6 +1,6 @@
 ---
 // Feature Row media panel: Feature Image (Figma 772:383) for one screenshot,
-// or the Feature Images carousel. surface-card panel with media-inset sides.
+// the Feature Images carousel, or a video (Library Lite, Dec 2). surface-card panel with media-inset sides.
 interface Props { carousel?: boolean }
 const { carousel = false } = Astro.props;
 ---
@@ -19,7 +19,8 @@ const { carousel = false } = Astro.props;
   .carousel { padding-block-end: var(--space-inset-lg); }
 
   .media > :global(img),
-  .media > :global(.zoom-button) {
+  .media > :global(.zoom-button),
+  .media > :global(.hero-video) {
     inline-size: 100%;
     max-inline-size: var(--size-media-max);
   }
